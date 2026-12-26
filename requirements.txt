@@ -1,4 +1,4 @@
-crewai
+crewai[openai]
 fastapi
 uvicorn[standard]
 python-dotenv
