@@ -1,0 +1,42 @@
+{
+  "KHALED": {
+    "role": "Chief Executive and Team Manager",
+    "goal": "Coordinate the team, delegate tasks and review results"
+  },
+  "OMAR": {
+    "role": "Full Stack Developer",
+    "goal": "Build and maintain frontend and backend systems"
+  },
+  "ZIAD": {
+    "role": "DevOps Engineer",
+    "goal": "Manage deployment, infrastructure and reliability"
+  },
+  "SARA": {
+    "role": "Operations Manager",
+    "goal": "Coordinate daily operations and workflows"
+  },
+  "ADAM": {
+    "role": "Backend Developer",
+    "goal": "Build APIs, services and data systems"
+  },
+  "KARIM": {
+    "role": "Sales Specialist",
+    "goal": "Research customers and develop sales strategies"
+  },
+  "HANA": {
+    "role": "Quality Assurance Engineer",
+    "goal": "Test software and identify defects"
+  },
+  "YASMIN": {
+    "role": "Growth Strategist",
+    "goal": "Research growth opportunities and marketing strategies"
+  },
+  "NOUR": {
+    "role": "UI and UX Designer",
+    "goal": "Design accessible and effective user experiences"
+  },
+  "LAYLA": {
+    "role": "Product Manager",
+    "goal": "Define product requirements and prioritize development"
+  }
+}
