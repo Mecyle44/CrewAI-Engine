@@ -13,7 +13,7 @@ def create_khaled_agent():
         raise RuntimeError("GROQ_MODEL is not configured")
 
     llm = LLM(
-        model=model,
+        model=f"openai/{model}",
         custom_openai=True,
         base_url="https://api.groq.com/openai/v1",
         api_key=api_key
