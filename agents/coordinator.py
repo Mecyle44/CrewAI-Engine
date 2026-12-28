@@ -9,35 +9,48 @@ def run_team_project(project: str):
     ziad = create_agent("ZIAD")
 
     planning = Task(
-        description=f"KHALED, plan this project: {project}. Assign work to OMAR and ZIAD.",
-        expected_output="A clear project plan.",
+        description=(
+            f"Plan this project: {project}. "
+            "Assign development and infrastructure responsibilities."
+        ),
+        expected_output="Short project plan, maximum 200 words.",
         agent=khaled
     )
 
-    omar_work = Task(
-        description=f"Review KHALED's plan for {project}. Give Full Stack Development recommendations, actions and risks.",
-        expected_output="OMAR's specialist report.",
+    development = Task(
+        description=(
+            "Review the project plan. Give the three most important "
+            "development actions and one major technical risk."
+        ),
+        expected_output="Short development report, maximum 120 words.",
         agent=omar,
         context=[planning]
     )
 
-    ziad_work = Task(
-        description=f"Review KHALED's plan for {project}. Give DevOps recommendations, actions and risks.",
-        expected_output="ZIAD's specialist report.",
+    infrastructure = Task(
+        description=(
+            "Review the project plan. Give the three most important "
+            "infrastructure actions and one major deployment risk."
+        ),
+        expected_output="Short DevOps report, maximum 120 words.",
         agent=ziad,
         context=[planning]
     )
 
     review = Task(
-        description="KHALED, combine the project plan and both specialist reports. Include responsibilities, decisions, risks and next steps.",
-        expected_output="A combined FortuneCode project report.",
+        description=(
+            "Combine the project plan and specialist reports. "
+            "Summarise responsibilities, risks and next steps. "
+            "Keep the final report under 300 words."
+        ),
+        expected_output="Concise FortuneCode project report.",
         agent=khaled,
-        context=[planning, omar_work, ziad_work]
+        context=[planning, development, infrastructure]
     )
 
     crew = Crew(
         agents=[khaled, omar, ziad],
-        tasks=[planning, omar_work, ziad_work, review],
+        tasks=[planning, development, infrastructure, review],
         process=Process.sequential,
         verbose=False
     )
