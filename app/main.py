@@ -142,3 +142,29 @@ def specialist_task(
             status_code=502,
             detail=f"{name} could not complete the task. Check service logs."
         ) from exc
+
+
+@app.post("/team/project")
+def team_project(
+    request: TaskRequest,
+    x_api_key: str | None = Header(default=None)
+):
+    verify_api_key(x_api_key)
+
+    try:
+        from agents.coordinator import run_team_project
+
+        result = run_team_project(request.task)
+
+        return {
+            "team": "FortuneCode",
+            "status": "completed",
+            "result": result
+        }
+
+    except Exception as exc:
+        print(f"Team project failed: {type(exc).__name__}: {exc}")
+        raise HTTPException(
+            status_code=502,
+            detail="The team project could not be completed. Check service logs."
+        ) from exc
